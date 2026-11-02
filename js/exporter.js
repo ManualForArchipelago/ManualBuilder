@@ -45,7 +45,7 @@ export class Exporter {
         this.regions = Exporter.prepRegions(this.vue.regions);
         this.categories = this.vue.categories;
         this.events = this.vue.events;
-        this.manifest = Exporter.prepManifest(this.manifest);
+        this.manifest = Exporter.prepManifest(this.vue.manifest, this.game);
 
         let template = self.vue.apworld_template;
         let gameFormatted = self.game.game.toLowerCase().replace(/[^A-Za-z0-9]/g, '');
@@ -64,7 +64,7 @@ export class Exporter {
         zip.folder(folder_name).file('data/regions.json', encodeJsonWithSpacing(this.regions));
         zip.folder(folder_name).file('data/categories.json', encodeJsonWithSpacing(this.categories));
         zip.folder(folder_name).file('data/events.json', encodeJsonWithSpacing(this.events));
-        zip.folder(folder_name).file('archipelago.json', this.manifest);
+        zip.folder(folder_name).file('archipelago.json', encodeJsonWithSpacing(this.manifest));
 
         zip.generateAsync({
             type:"blob",
@@ -193,25 +193,22 @@ export class Exporter {
         return after_regions;
     }
 
-    static prepManifest(before_manifest) {
+    static prepManifest(before_manifest, game_info) {
         let after_manifest = Exporter.manifest_template;
 
-        for (let key in after_manifest) {
-            
+        for (let key in before_manifest) {
             // if the user's manifest customized a field, preserve that...
-            if (before_manifest.hasOwnProperty(key)) {
-                after_manifest[key] = before_manifest[key];
-            }
+            after_manifest[key] = before_manifest[key];
         }
 
         // ... but always write the correct game name
-        after_manifest["game"] = `Manual_${this.game.game}_${this.game.creator}`;
+        after_manifest["game"] = `Manual_${game_info.game}_${game_info.creator}`;
 
         return after_manifest;
     }
 
     static requestManifestTemplate() {
-        fetch("https://raw.githubusercontent.com/ManualForArchipelago/Manual/refs/heads/main/templates/archipelago.json")
+        fetch("templates/archipelago.json")
             .then((response) => { // check for successful response and return json
 
                 // if the request fails, sub in the initial version of the template and hope it still works

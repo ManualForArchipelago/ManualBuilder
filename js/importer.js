@@ -171,6 +171,7 @@ export class Importer {
         this.fillRegions();
         this.fillCategories();
         this.fillEvents();
+        this.fillManifest();
 
         this.status = `<strong>Loaded!</strong>`;
     }
@@ -309,6 +310,10 @@ export class Importer {
 
     fillEvents() {
         this.vue.events = this.events;
+    }
+
+    fillManifest() {
+        this.vue.manifest = this.manifest;
     }
 
     parseJSON(json_text) {
