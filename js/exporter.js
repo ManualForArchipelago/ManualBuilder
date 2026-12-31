@@ -211,9 +211,8 @@ export class Exporter {
         fetch("templates/archipelago.json")
             .then((response) => { // check for successful response and return json
 
-                // if the request fails, sub in the initial version of the template and hope it still works
-                if (!response.ok) return {};                
-                //if (!response.ok) return {"compatible_version": 7, "version": 7, "game": "Manual"};
+                // if the request fails, sub in the initial version of the template and hope it still works, but flag it as a "legacy" inclusion so it's clear it's not ideal
+                if (!response.ok) return {"compatible_version": 7, "version": 7, "game": "Manual", "legacy": true};
 
                 return response.json();
             })
