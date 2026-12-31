@@ -32,6 +32,7 @@ const app = createApp({
             regions: [{'id': 1}], // regions.json
             categories: {}, // categories.json
             events: [], // events.json
+            manifest: {}, // archipelago.json
 
             totalItemsByCount: 0,
             totalLocations: 0,
@@ -261,6 +262,8 @@ const app = createApp({
 
     mounted: function () {
         this.loaded = true;
+
+        Exporter.requestManifestTemplate();
 
         this.initTooltips();
         this.updateTotalItemsByCount();
