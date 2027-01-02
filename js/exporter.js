@@ -38,7 +38,7 @@ export class Exporter {
         if (filler_item_name.length == 1) filler_item_name = filler_item_name[0];
 
         this.game = Exporter.prepGame({
-            "$schema": "https://github.com/ManualForArchipelago/Manual/raw/main/schemas/Manual.game.schema.json",
+            "$schema": "../schemas/Manual.game.schema.json",
             'game': this.vue.game.replace(/[^A-Za-z0-9]/g, ''),
             'creator': this.vue.creator.replace(/[^A-Za-z0-9]/g, ''),
             'filler_item_name': filler_item_name,
@@ -48,8 +48,12 @@ export class Exporter {
         this.items = Exporter.prepItems(this.vue.items);
         this.locations = Exporter.prepLocations(this.vue.locations);
         this.regions = Exporter.prepRegions(this.vue.regions);
+        this.vue.categories.$schema = "../schemas/Manual.categories.schema.json";
         this.categories = this.vue.categories;
-        this.events = this.vue.events;
+        this.events = {
+            "$schema": "../schemas/Manual.events.schema.json",
+            "data": this.vue.events
+        };
         this.manifest = Exporter.prepManifest(this.vue.manifest, this.game);
 
         let template = self.vue.apworld_template;
@@ -116,7 +120,7 @@ export class Exporter {
         }
 
         return {
-            "$schema": "https://github.com/ManualForArchipelago/Manual/raw/main/schemas/Manual.items.schema.json",
+            "$schema": "../schemas/Manual.items.schema.json",
             "data": after_items
         };
     }
@@ -165,14 +169,14 @@ export class Exporter {
         }
 
         return {
-            "$schema": "https://github.com/ManualForArchipelago/Manual/raw/main/schemas/Manual.locations.schema.json",
+            "$schema": "../schemas/Manual.locations.schema.json",
             "data": after_locations
         };
     }
 
     static prepRegions(before_regions) {
         let after_regions = {
-            "$schema": "https://github.com/ManualForArchipelago/Manual/raw/main/schemas/Manual.regions.schema.json"
+            "$schema": "../schemas/Manual.regions.schema.json"
         };
 
         for (let before_region of [...before_regions]) {
@@ -222,7 +226,7 @@ export class Exporter {
                 return response.json();
             })
             .then((data) => { // store json, even empty default
-                Exporter.manifest_template = data;            
+                Exporter.manifest_template = data;
             })
             .catch((error) => { // catch error, note in console
                 console.error(`Error while fetching manifest template: ${error}`);
